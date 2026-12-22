@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciara's Resume Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brown: #7D5A45;
+  --dark-br: #5C3D2E;
+  --lt-brown: #C4A882;
+  --cream: #F7F4F0;
+  --sand: #E8DDD1;
+  --white: #FFFFFF;
+  --black: #1A1A1A;
+  --mid: #4A3728;
+  --gray: #888888;
+  --ltgray: #DDDDDD;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--black);
+  overflow: hidden;
+  color: var(--black);
+}
+
+/* ── SLIDES ── */
+.deck { position: relative; width: 100vw; height: 100vh; }
+
+.slide {
+  position: absolute; inset: 0;
+  opacity: 0; pointer-events: none;
+  transform: translateX(48px);
+  transition: opacity 0.48s cubic-bezier(.4,0,.2,1), transform 0.48s cubic-bezier(.4,0,.2,1);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.slide.active { opacity: 1; pointer-events: all; transform: translateX(0); }
+
+/* ── BACKGROUNDS ── */
+.bg-cream  { background: var(--cream); }
+.bg-white  { background: var(--white); }
+.bg-brown  { background: var(--brown); }
+.bg-dark   { background: var(--dark-br); }
+.bg-sand   { background: var(--sand); }
+
+/* ── NAV ── */
+.nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 28px 14px;
+  background: rgba(26,26,26,0.92);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.nav-left { display: flex; align-items: center; gap: 10px; }
+.nav-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.06); color: #fff;
+  cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.nav-btn:hover { background: var(--brown); border-color: var(--brown); }
+.nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+.nav-btn:disabled:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); }
+.slide-counter { font-size: 12px; color: rgba(255,255,255,0.4); min-width: 40px; text-align: center; }
+.nav-dots { display: flex; gap: 5px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; transition: all 0.3s; }
+.dot.active { background: var(--lt-brown); width: 18px; border-radius: 999px; }
+.nav-label { font-size: 11px; color: rgba(255,255,255,0.3); font-style: italic; max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── SHARED ELEMENTS ── */
+.eyebrow {
+  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  font-weight: 600; color: var(--brown); margin-bottom: 14px;
+}
+.eyebrow-light { color: var(--lt-brown); }
+.eyebrow-sand  { color: var(--sand); }
+
+.display {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.08;
+  color: var(--black);
+}
+
+.rule { height: 1.5px; background: var(--lt-brown); }
+.rule-thin { height: 0.5px; background: var(--ltgray); }
+.rule-dark { height: 1.5px; background: rgba(255,255,255,0.15); }
+
+/* ── SLIDE 1: TITLE ── */
+.s1-inner {
+  flex: 1; display: flex; padding: 0 7vw; align-items: center;
+  padding-bottom: 70px;
+}
+.s1-left { flex: 1; padding-right: 4vw; }
+.s1-rule-top { width: 48px; height: 3px; background: var(--brown); margin-bottom: 28px; }
+.s1-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 84px);
+  font-weight: 900; line-height: 1;
+  color: var(--black); margin-bottom: 6px;
+}
+.s1-name em { font-style: italic; color: var(--brown); }
+.s1-title-line {
+  font-size: clamp(13px, 1.5vw, 17px); font-weight: 300;
+  color: var(--gray); letter-spacing: 0.04em; margin-bottom: 32px;
+}
+.s1-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+.s1-pill {
+  padding: 6px 14px; border-radius: 2px;
+  border: 1px solid var(--lt-brown); color: var(--brown);
+  font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+  background: transparent;
+}
+.s1-pill.filled { background: var(--brown); color: var(--white); border-color: var(--brown); }
+.s1-right {
+  width: 38%; display: flex; flex-direction: column; gap: 16px;
+}
+.s1-stat {
+  background: var(--cream); padding: 20px 22px;
+  border-left: 3px solid var(--brown);
+}
+.s1-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; font-weight: 900; color: var(--brown); line-height: 1;
+}
+.s1-stat-label { font-size: 11px; color: var(--gray); margin-top: 4px; }
+.s1-creds { font-size: 12px; color: var(--mid); letter-spacing: 0.03em; margin: -18px 0 26px; }
+.s1-creds b { color: var(--brown); font-weight: 600; }
+.s1-tagline {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(14px, 1.6vw, 18px); color: var(--mid);
+  border-top: 1px solid var(--ltgray); padding-top: 20px; margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* ── SLIDE 2: QUALITY PHILOSOPHY ── */
+.s2-inner {
+  flex: 1; display: flex; flex-direction: column;
+  justify-content: center; padding: 0 7vw 70px;
+}
+.s2-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 28px;
+}
+.s2-left {}
+.s2-quote {
+  border-left: 3px solid var(--brown); padding-left: 20px; margin: 24px 0;
+}
+.s2-quote p {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(15px, 1.8vw, 20px); color: var(--dark-br); line-height: 1.5;
+}
+.s2-right { display: flex; flex-direction: column; gap: 20px; }
+.trait-card { background: var(--white); padding: 18px 20px; }
+.trait-name { font-weight: 700; font-size: 12px; color: var(--brown); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+.trait-desc { font-size: 13px; color: var(--mid); line-height: 1.6; }
+
+/* ── SLIDE 3: EXPERIENCE ── */
+.s3-inner {
+  flex: 1; display: flex; flex-direction: column;
+  justify-content: center; padding: 0 7vw 70px;
+}
+.s3-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; margin-top: 28px; }
+.exp-card {
+  padding: 24px; background: var(--cream);
+  border-top: 3px solid var(--lt-brown);
+}
+.exp-card.featured { background: var(--brown); border-top-color: var(--lt-brown); }
+.exp-co { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brown); font-weight: 600; margin-bottom: 6px; }
+.exp-card.featured .exp-co { color: var(--lt-brown); }
+.exp-role { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--black); margin-bottom: 4px; }
+.exp-card.featured .exp-role { color: var(--white); }
+.exp-date { font-size: 11px; color: var(--gray); margin-bottom: 14px; }
+.exp-card.featured .exp-date { color: rgba(255,255,255,0.55); }
+.exp-bullets { list-style: none; }
+.exp-bullets li { font-size: 12px; color: var(--mid); line-height: 1.6; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,0.06); display: flex; gap: 8px; }
+.exp-bullets li::before { content: '—'; color: var(--lt-brown); flex-shrink: 0; }
+.exp-card.featured .exp-bullets li { color: rgba(255,255,255,0.75); border-bottom-color: rgba(255,255,255,0.1); }
+.exp-card.featured .exp-bullets li::before { color: var(--lt-brown); }
+
+/* ── SLIDE 4: BY THE NUMBERS ── */
+.s4-inner {
+  flex: 1; display: flex; flex-direction: column;
+  justify-content: center; padding: 0 7vw 70px;
+}
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+.stat-box {
+  padding: 28px 20px; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.stat-box-num {
+  font-family: 'Playfair Display', serif; font-size: clamp(36px, 4vw, 52px);
+  font-weight: 900; color: var(--lt-brown); line-height: 1; margin-bottom: 8px;
+}
+.stat-box-label { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+.s4-achievements { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ach {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 16px 18px; background: rgba(255,255,255,0.05);
+  border-left: 2px solid var(--lt-brown);
+}
+.ach-text { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+/* ── SLIDE 5: LEARNING ── */
+.s5-inner { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 7vw 70px; }
+.s5-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; }
+.cert-card { background: var(--white); padding: 28px; }
+.cert-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; margin-bottom: 16px;
+  background: var(--brown); color: var(--white);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+}
+.cert-badge.done { background: var(--dark-br); }
+.cert-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--black); margin-bottom: 10px; line-height: 1.2; }
+.cert-why-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brown); font-weight: 600; margin-bottom: 8px; }
+.cert-why { font-size: 13px; color: var(--mid); line-height: 1.7; }
+.s5-goals { margin-top: 28px; display: flex; gap: 16px; }
+.goal-pill {
+  flex: 1; padding: 14px 18px; background: var(--sand);
+  border-left: 3px solid var(--brown);
+  font-size: 13px; color: var(--mid); font-weight: 500;
+}
+
+/* ── SLIDE 6: NEW PROJECT — STOP PAYMENT ── */
+.s6-inner { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 7vw 70px; }
+.project-tag {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px;
+  padding: 6px 16px; background: var(--brown); color: var(--white);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+}
+.project-tag::before { content: '●'; font-size: 7px; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.s6-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 8px; }
+.s6-left {}
+.s6-right { display: flex; flex-direction: column; gap: 16px; }
+.project-stat {
+  padding: 16px 20px; background: var(--cream);
+  border-left: 3px solid var(--brown);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.project-stat-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray); }
+.project-stat-val { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--brown); }
+.process-steps { margin-top: 20px; display: flex; flex-direction: column; gap: 0; }
+.step {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 14px 0; border-bottom: 1px solid var(--ltgray);
+}
+.step-num {
+  width: 28px; height: 28px; background: var(--brown); color: var(--white);
+  font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; border-radius: 2px;
+}
+.step-content {}
+.step-title { font-weight: 600; font-size: 13px; color: var(--black); margin-bottom: 3px; }
+.step-desc { font-size: 12px; color: var(--gray); line-height: 1.5; }
+
+/* ── SLIDE 7: NEW PROJECT — PREVENTION PLAN ── */
+.s7-inner { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 7vw 70px; }
+.s7-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 28px; }
+.prevention-card {
+  background: rgba(255,255,255,0.1); padding: 22px;
+  border-top: 2px solid var(--lt-brown);
+}
+.prev-icon { font-size: 24px; margin-bottom: 12px; }
+.prev-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 10px; line-height: 1.3; }
+.prev-desc { font-size: 12.5px; color: rgba(255,255,255,0.7); line-height: 1.65; }
+.s7-goal {
+  margin-top: 24px; padding: 20px 24px;
+  background: rgba(255,255,255,0.12);
+  border-left: 3px solid var(--lt-brown);
+}
+.s7-goal p { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(14px, 1.6vw, 18px); color: var(--white); line-height: 1.5; }
+
+/* ── SLIDE 8: ROAD AHEAD ── */
+.s8-inner { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 7vw 70px; }
+.roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 28px; }
+.roadmap-item {
+  padding: 24px 20px 24px 0;
+  border-right: 1px solid var(--ltgray);
+  padding-right: 20px; margin-right: 0;
+}
+.roadmap-item:first-child { padding-left: 0; }
+.roadmap-item:last-child { border-right: none; }
+.roadmap-label {
+  display: inline-block; padding: 4px 12px; margin-bottom: 14px;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.16em;
+  background: var(--brown); color: var(--white); border-radius: 2px;
+}
+.roadmap-label.next { background: var(--lt-brown); color: var(--dark-br); }
+.roadmap-label.goal { background: var(--dark-br); color: var(--white); }
+.roadmap-label.vision { background: var(--black); color: var(--white); }
+.roadmap-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--black); margin-bottom: 8px; line-height: 1.3; }
+.roadmap-desc { font-size: 12.5px; color: var(--gray); line-height: 1.65; }
+.s8-values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+.value-item {
+  padding: 14px 16px; background: var(--white);
+  border-bottom: 2px solid var(--lt-brown);
+  font-size: 12px; font-weight: 600; color: var(--brown);
+}
+
+/* ── SLIDE 9: CTA ── */
+.s9-inner {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 0 7vw 70px;
+}
+.s9-name {
+  font-family: 'Playfair Display', serif; font-size: clamp(44px, 7vw, 80px);
+  font-weight: 900; color: var(--white); line-height: 1; margin-bottom: 16px;
+}
+.s9-name em { font-style: italic; color: var(--lt-brown); }
+.s9-sub { font-size: clamp(14px, 1.6vw, 18px); color: rgba(255,255,255,0.55); margin-bottom: 40px; font-weight: 300; max-width: 500px; line-height: 1.6; }
+.s9-contact { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.s9-btn {
+  padding: 13px 28px; font-size: 13px; font-weight: 600;
+  border: 1px solid var(--lt-brown); color: var(--lt-brown);
+  background: transparent; cursor: pointer; letter-spacing: 0.04em;
+  transition: all 0.2s; font-family: 'Inter', sans-serif;
+  text-decoration: none; display: inline-block;
+}
+.s9-btn:hover, .s9-btn.primary { background: var(--lt-brown); color: var(--dark-br); }
+.s9-did-you-know {
+  margin-top: 40px; padding: 20px 28px;
+  background: rgba(255,255,255,0.06); border-left: 3px solid var(--lt-brown);
+  text-align: left; max-width: 520px;
+}
+.s9-dyk-label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lt-brown); margin-bottom: 8px; font-weight: 600; }
+.s9-dyk-text { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+/* ── MOCKUP: PROCESS SLIDES ── */
+.p-inner { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 7vw 70px; }
+.loop { display: grid; grid-template-columns: 1fr 36px 1fr 36px 1fr; align-items: stretch; margin-top: 28px; }
+.loop-card { background: var(--white); padding: 24px; border-top: 3px solid var(--lt-brown); }
+.loop-card.feat { background: var(--brown); }
+.loop-step { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: var(--brown); margin-bottom: 8px; }
+.loop-card.feat .loop-step { color: var(--lt-brown); }
+.loop-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--black); margin-bottom: 10px; line-height: 1.25; }
+.loop-card.feat .loop-title { color: var(--white); }
+.loop-desc { font-size: 13px; color: var(--mid); line-height: 1.65; }
+.loop-card.feat .loop-desc { color: rgba(255,255,255,0.78); }
+.loop-arrow { display: flex; align-items: center; justify-content: center; color: var(--lt-brown); font-size: 22px; }
+.loop-foot { margin-top: 22px; padding: 16px 22px; background: var(--sand); border-left: 3px solid var(--brown); font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(14px,1.5vw,17px); color: var(--dark-br); line-height: 1.5; }
+.dd-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; margin-top: 24px; }
+.dd-block { padding: 16px 0; border-bottom: 1px solid var(--ltgray); }
+.dd-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--brown); margin-bottom: 6px; }
+.dd-text { font-size: 13.5px; color: var(--mid); line-height: 1.65; }
+.dd-right { display: flex; flex-direction: column; gap: 14px; }
+.ph { border: 1.5px dashed var(--lt-brown) !important; background: #FBF7F1 !important; }
+.ph-tag { color: var(--brown); font-weight: 600; }
+.dd-stat { padding: 18px 20px; background: var(--cream); border-left: 3px solid var(--brown); }
+.dd-stat-num { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; color: var(--brown); line-height: 1; }
+.dd-stat-label { font-size: 11.5px; color: var(--gray); margin-top: 6px; }
+.mock-flag { position: absolute; top: 14px; right: 18px; font-size: 10px; letter-spacing: .14em; font-weight: 700; color: var(--brown); border: 1px solid var(--lt-brown); padding: 4px 10px; background: rgba(255,255,255,.7); }
+.now-item { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--ltgray); }
+.now-name { font-size: 12.5px; font-weight: 600; color: var(--black); margin-bottom: 3px; }
+.now-done { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--white); background: var(--dark-br); padding: 2px 7px; margin-left: 4px; white-space: nowrap; }
+.now-prog { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--brown); border: 1px solid var(--lt-brown); padding: 1px 6px; margin-left: 4px; white-space: nowrap; }
+.flow-step { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; background: var(--cream); border-left: 3px solid var(--lt-brown); }
+.flow-step.feat { background: var(--brown); border-left-color: var(--lt-brown); }
+.flow-num { width: 26px; height: 26px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--brown); color: var(--white); font-size: 11px; font-weight: 700; border-radius: 2px; }
+.flow-step.feat .flow-num { background: var(--lt-brown); color: var(--dark-br); }
+.flow-title { font-weight: 600; font-size: 13px; color: var(--black); margin-bottom: 2px; }
+.flow-desc { font-size: 12px; color: var(--mid); line-height: 1.55; }
+.flow-step.feat .flow-title { color: var(--white); }
+.flow-step.feat .flow-desc { color: rgba(255,255,255,0.8); }
+.flow-arrow { text-align: center; color: var(--lt-brown); font-size: 16px; line-height: 1; margin: -6px 0; }
+.flow-meta { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); font-weight: 600; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- SLIDE 1: TITLE -->
+<div class="slide active bg-white" id="s1">
+  <div class="s1-inner">
+    <div class="s1-left">
+      <div class="s1-rule-top"></div>
+      <p class="eyebrow">Compliance &amp; Quality Professional  ·  2026</p>
+      <h1 class="s1-name">Ciara<br><em>Scott</em></h1>
+      <p class="s1-title-line">Quality Specialist  ·  Compliance QA  ·  Complaint Analytics  ·  Process Improvement</p>
+      <div class="s1-pills">
+        <span class="s1-pill filled">Compliance QA</span>
+        <span class="s1-pill">Complaint Trend Analysis</span>
+        <span class="s1-pill">Data &amp; Reporting</span>
+        <span class="s1-pill">Process Improvement</span>
+      </div>
+      <p class="s1-tagline">"I find what's broken, prove why it happened, and build the fix that makes it stick."</p>
+    </div>
+    <div class="s1-right">
+      <div class="s1-stat"><div class="s1-stat-num">75%</div><div class="s1-stat-label">Reduction in audit defects — Smith Debnam Law Firm</div></div>
+      <div class="s1-stat"><div class="s1-stat-num">50%</div><div class="s1-stat-label">Increase in task accuracy via SOP development</div></div>
+      <div class="s1-stat"><div class="s1-stat-num">500+</div><div class="s1-stat-label">Files audited against client requirements via SQL</div></div>
+      <div class="s1-stat"><div class="s1-stat-num">800+</div><div class="s1-stat-label">SVB accounts reviewed for compliant coding</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2: PROCESS OVERVIEW (MOCKUP) -->
+<div class="slide bg-cream" id="s2">
+  <div class="p-inner">
+    <p class="eyebrow">Process Improvement</p>
+    <div class="rule" style="width:48px;height:3px;margin-bottom:14px;"></div>
+    <h2 class="display" style="font-size:clamp(26px,3.5vw,42px);">Capture it. Find it. Prevent it.</h2>
+    <div class="loop">
+      <div class="loop-card">
+        <div class="loop-step">01 · Capture</div>
+        <div class="loop-title">Complaint Intake Assistant</div>
+        <div class="loop-desc">Guides associates as they place a complaint so the process goes more smoothly from the very start.</div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-card feat">
+        <div class="loop-step">02 · Find</div>
+        <div class="loop-title">Weekly Complaint Review</div>
+        <div class="loop-desc">A standing weekly review of complaint data that surfaces trends and past-due items before they grow.</div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-card">
+        <div class="loop-step">03 · Prevent</div>
+        <div class="loop-title">Prevention Newsletter</div>
+        <div class="loop-desc">Cascades the top error trends down to the associates who take the calls, so they know what to watch for.</div>
+      </div>
+    </div>
+    <div class="loop-foot">Three connected processes: complaints are captured cleanly, reviewed every week, and the findings go back to the associates who take the calls.</div>
+  </div>
+</div>
+
+<!-- SLIDE 3: DEEP DIVE (MOCKUP) -->
+<div class="slide bg-white" id="s3">
+  <div class="p-inner">
+    <p class="eyebrow">Process Spotlight</p>
+    <div class="rule" style="width:48px;height:3px;margin-bottom:14px;"></div>
+    <h2 class="display" style="font-size:clamp(26px,3.5vw,42px);">Weekly Complaint Review</h2>
+    <div class="dd-grid">
+      <div>
+        <div class="dd-block"><div class="dd-label">The problem</div><div class="dd-text">Resolved complaints weren't getting a consistent quality check, so incomplete resolutions and possible bank errors could slip through.</div></div>
+        <div class="dd-block"><div class="dd-label">What I built</div><div class="dd-text">A repeatable weekly review of resolved complaints in four stages: <b>prepare</b> the data, <b>assess</b> each resolution, <b>prioritize</b> by risk, then <b>follow up and track</b> what I find.</div></div>
+        <div class="dd-block"><div class="dd-label">The result</div><div class="dd-text">Stronger quality oversight, earlier spotting of possible errors and unresolved concerns, less duplicated follow-up, and recurring trends that feed coaching and prevention.</div></div>
+        <div class="dd-block" style="border-bottom:none;"><div class="dd-label">Where it's headed</div><div class="dd-text">Automate the review end to end. I want to connect the complaint system to an automated workflow platform, so each complaint is pulled into the review as soon as it's resolved, replacing the manual weekly pull.</div></div>
+      </div>
+      <div class="dd-right">
+        <div class="dd-label" style="margin-bottom:-4px;">How a weekly review runs</div>
+        <div class="flow-step"><div class="flow-num">1</div><div><div class="flow-title">Pull the data</div><div class="flow-desc">Weekly complaint data is pulled and prepared for review.</div></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step feat"><div class="flow-num">2</div><div><div class="flow-title">AI-assisted deep review</div><div class="flow-desc">An approved internal AI tool analyzes the complaint details. I review the output and apply my own quality judgment.</div></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step"><div class="flow-num">3</div><div><div class="flow-title">Report, sorted into tabs</div><div class="flow-desc">Complaints are separated by what's incomplete and which review queue each belongs in.</div></div></div>
+        <div class="flow-meta">Weekly · 6-step process · 3 priority tiers</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: ROAD AHEAD -->
+<div class="slide bg-cream" id="s4">
+  <div class="s8-inner">
+    <p class="eyebrow">The Road Ahead</p>
+    <div class="rule" style="width:48px;height:3px;margin-bottom:14px;"></div>
+    <h2 class="display" style="font-size:clamp(26px,3.5vw,42px);margin-bottom:8px;">Where I'm headed — and how I'll get there.</h2>
+    <div class="roadmap">
+      <div class="roadmap-item" style="padding-left:0;">
+        <div class="roadmap-label">Now</div>
+        <div class="roadmap-title">Certifications</div>
+        <div class="now-item"><div class="now-name">Lean Six Sigma White Belt <span class="now-done">✓ Certified</span></div><div class="roadmap-desc">A structured, measurable method for improving processes.</div></div>
+        <div class="now-item"><div class="now-name">Power BI <span class="now-prog">In progress</span></div><div class="roadmap-desc">To turn complaint data into dashboards leadership can act on.</div></div>
+      </div>
+      <div class="roadmap-item" style="padding-left:20px;">
+        <div class="roadmap-label next">Next</div>
+        <div class="roadmap-title">Python & Data Automation</div>
+        <div class="roadmap-desc">Expanding into Python to automate data workflows, enhance reporting capabilities, and take my analytics work to the next level.</div>
+      </div>
+      <div class="roadmap-item" style="padding-left:20px;">
+        <div class="roadmap-label goal">Goal</div>
+        <div class="roadmap-title">Lead Role → Management</div>
+        <div class="roadmap-desc">Growing into a team lead role, then management — building and developing a quality team that treats excellence as the standard, not the exception.</div>
+      </div>
+      <div class="roadmap-item" style="padding-left:20px;">
+        <div class="roadmap-label vision">Vision</div>
+        <div class="roadmap-title">Quality Leader at Scale</div>
+        <div class="roadmap-desc">Driving compliance excellence and quality outcomes at a larger scale — in an innovative, forward-thinking organization where the work actually matters.</div>
+      </div>
+    </div>
+    <div class="s8-values">
+      <div class="value-item">Accuracy Over Speed</div>
+      <div class="value-item">Transparency</div>
+      <div class="value-item">Continuous Improvement</div>
+      <div class="value-item">People First</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: CTA -->
+<div class="slide bg-dark" id="s5">
+  <div class="s9-inner">
+    <p class="eyebrow eyebrow-light" style="margin-bottom:20px;">Let's Connect</p>
+    <h1 class="s9-name">Ready to bring<br><em>quality</em><br>to your team.</h1>
+    <p class="s9-sub">Open to roles in QA, compliance, and operations analytics — collaborative culture, path to management, and meaningful work.</p>
+    <div class="s9-contact">
+      <a class="s9-btn primary" href="mailto:ciarascott05@icloud.com">✉ ciarascott05@icloud.com</a>
+      <a class="s9-btn" href="https://linkedin.com/in/ciara-scott-9b8b71168" target="_blank">LinkedIn Profile</a>
+      <a class="s9-btn" href="tel:9196754439">📞 919-675-4439</a>
+    </div>
+    <div class="s9-did-you-know">
+      <div class="s9-dyk-label">Did You Know?</div>
+      <div class="s9-dyk-text">Outside of work, I love romance novels — my goal this year was 250 books, and I've already read 262. The same discipline and dedication I bring to reading, I bring to quality work every single day.</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-left">
+    <button class="nav-btn" id="prevBtn">←</button>
+    <span class="slide-counter" id="counter">1 / 5</span>
+    <button class="nav-btn" id="nextBtn">→</button>
+  </div>
+  <div class="nav-dots" id="dots"></div>
+  <span class="nav-label" id="navLabel">Introduction</span>
+</nav>
+</div>
+
+<script>
+const titles = [
+  'Introduction','Process Improvement','Process Spotlight','The Road Ahead','Let\'s Connect'
+];
+const total = 5;
+let current = 1, animating = false;
+
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+function addTap(el, fn) {
+  el.addEventListener('click', fn);
+  el.addEventListener('touchstart', e => { e.preventDefault(); fn(); }, { passive: false });
+}
+
+const dotsEl = document.getElementById('dots');
+titles.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  addTap(d, () => goTo(i + 1));
+  dotsEl.appendChild(d);
+});
+
+addTap(prevBtn, () => navigate(-1));
+addTap(nextBtn, () => navigate(1));
+
+function goTo(n) {
+  if (animating || n === current || n < 1 || n > total) return;
+  animating = true;
+  const prev = document.getElementById('s' + current);
+  const next = document.getElementById('s' + n);
+  const dir = n > current ? 1 : -1;
+  prev.style.transition = 'opacity 0.42s ease, transform 0.42s ease';
+  prev.style.transform = `translateX(${dir * -48}px)`;
+  prev.style.opacity = '0';
+  prev.classList.remove('active');
+  prev.style.pointerEvents = 'none';
+  next.style.transition = 'none';
+  next.style.transform = `translateX(${dir * 48}px)`;
+  next.style.opacity = '0';
+  next.style.pointerEvents = 'none';
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      next.style.transition = 'opacity 0.42s ease, transform 0.42s ease';
+      next.style.transform = 'translateX(0)';
+      next.style.opacity = '1';
+      next.classList.add('active');
+      next.style.pointerEvents = 'all';
+      current = n;
+      updateUI();
+      setTimeout(() => {
+        prev.style.transform = '';
+        prev.style.opacity = '';
+        prev.style.transition = '';
+        animating = false;
+      }, 460);
+    });
+  });
+}
+
+function navigate(dir) { goTo(current + dir); }
+
+function updateUI() {
+  document.getElementById('counter').textContent = current + ' / ' + total;
+  document.getElementById('navLabel').textContent = titles[current - 1];
+  prevBtn.disabled = current === 1;
+  nextBtn.disabled = current === total;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current - 1));
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+});
+
+let tx = null, ty = null;
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  const dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) navigate(dx < 0 ? 1 : -1);
+  tx = null; ty = null;
+}, { passive: true });
+
+updateUI();
+</script>
+</body>
+</html>
